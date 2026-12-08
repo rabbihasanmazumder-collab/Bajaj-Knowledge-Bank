@@ -33,6 +33,8 @@ select,input,textarea{font:inherit;padding:7px 9px;border:1px solid var(--line);
 table{border-collapse:collapse;width:100%;background:var(--card)}
 th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
 th{background:var(--bg);font-size:12.5px}
+tr.na td{background:#fde4e1;color:#8a1c12;border-color:#f3b9b3}tr.na td .mute{color:#8a1c12}
+@media(prefers-color-scheme:dark){tr.na td{background:#4a1f1b;color:#ffc2bb;border-color:#6b2c27}tr.na td .mute{color:#ffc2bb}}
 .wrap{overflow-x:auto;margin-bottom:16px}
 h2{font-size:14px;margin:18px 0 8px}
 pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:6px 0 0}
@@ -174,7 +176,7 @@ function renderTeam(t) {
 }
 function renderBikes(t) {
   const p = D.prices.filter(r => hit(r, t)), s = D.specs.filter(r => hit(r, t));
-  const priceRows = p.map(r => `<tr><td>${esc(r.group)}</td><td><b>${esc(r.model)}</b></td><td>${esc(r.cc)}</td><td>${esc(r.meter)}</td><td>${esc(r.regular)}</td>
+  const priceRows = p.map(r => `<tr${/not available/i.test(r.offerPrice) ? ' class="na"' : ''}><td>${esc(r.group)}</td><td><b>${esc(r.model)}</b></td><td>${esc(r.cc)}</td><td>${esc(r.meter)}</td><td>${esc(r.regular)}</td>
     <td>${esc(r.offerPrice)}${r.offer ? `<br><span class="tag warn">${esc(r.offer)}</span>` : ''}</td><td>${esc(r.old)}</td><td>${esc(r.updated)}</td><td>${esc(r.colors)}</td></tr>`).join('');
   const specCards = s.map(r => `<div class="card"><h3>${esc(r.model)} <span class="tag">${esc(r.price)}</span></h3>
     <div class="mute">${esc(r.cc)} cc · ${esc(r.starts)} · ${esc(r.colors)}</div>
