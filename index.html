@@ -17,6 +17,7 @@ button.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 nav{display:flex;gap:4px;padding:8px 14px 0;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--card)}
 nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;white-space:nowrap}
 nav button.on{border-color:var(--acc);font-weight:600}
+nav .credit{margin-left:auto;align-self:center;padding:0 4px 4px 24px;white-space:nowrap;font-size:12px;color:var(--mute);letter-spacing:.2px}
 .n{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-size:11px}
 main{padding:14px;max-width:1150px;margin:auto}
 section{display:none}section.on{display:block}
@@ -116,7 +117,7 @@ const copyBtn = txt => `<button data-copy="${esc(txt)}">Copy</button>`;
 const mapUrl = d => d.lat ? `https://www.google.com/maps?q=${d.lat},${d.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name + ' ' + d.address)}`;
 
 const TABS = [['dealers','Dealers'],['team','Service Team'],['bikes','Bikes & Prices'],['info','Service & EMI'],['contacts','Main showrooms & Contact'],['scripts','Call Scripts'],['log','Call Log']];
-$('#tabs').innerHTML = TABS.map(([k,l]) => `<button data-tab="${k}">${l}<span class="n" id="n-${k}" hidden></span></button>`).join('');
+$('#tabs').innerHTML = TABS.map(([k,l]) => `<button data-tab="${k}">${l}<span class="n" id="n-${k}" hidden></span></button>`).join('') + '<span class="credit">Created by Rabbi Hasan Mazumder</span>';
 
 function init(data) {
   D = data;
