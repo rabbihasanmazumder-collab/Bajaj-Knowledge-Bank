@@ -113,7 +113,7 @@ const tels = a => (a || []).map(p => `<a href="tel:${esc(p)}">${esc(p)}</a>`).jo
 const copyBtn = txt => `<button data-copy="${esc(txt)}">Copy</button>`;
 const mapUrl = d => d.lat ? `https://www.google.com/maps?q=${d.lat},${d.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name + ' ' + d.address)}`;
 
-const TABS = [['dealers','Dealers'],['team','Service Team'],['bikes','Bikes & Prices'],['info','Service & EMI'],['contacts','Contacts'],['scripts','Call Scripts'],['log','Call Log']];
+const TABS = [['dealers','Dealers'],['team','Service Team'],['bikes','Bikes & Prices'],['info','Service & EMI'],['contacts','Main showrooms & Contact'],['scripts','Call Scripts'],['log','Call Log']];
 $('#tabs').innerHTML = TABS.map(([k,l]) => `<button data-tab="${k}">${l}<span class="n" id="n-${k}" hidden></span></button>`).join('');
 
 function init(data) {
