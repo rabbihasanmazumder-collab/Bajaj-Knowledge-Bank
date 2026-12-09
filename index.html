@@ -126,7 +126,7 @@ const tels = a => (a || []).map(p => `<a href="tel:${esc(p)}">${esc(p)}</a>`).jo
 const copyBtn = txt => `<button data-copy="${esc(txt)}">Copy</button>`;
 const mapUrl = d => d.lat ? `https://www.google.com/maps?q=${d.lat},${d.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name + ' ' + d.address)}`;
 
-const TABS = [['dealers','Dealers'],['stock','Stock'],['contacts','Main showrooms & Contact'],['oldDealers','Old Dealer'],['oldSales','Old Sales Point'],['team','Service Team'],['bikes','Bikes & Prices'],['info','Service & EMI'],['scripts','Call Scripts'],['offer','Offer'],['log','Call Log']];
+const TABS = [['dealers','Dealers'],['stock','Stock'],['contacts','Main showrooms & Contact'],['bikes','Bikes & Prices'],['oldDealers','Old Dealer'],['oldSales','Old Sales Point'],['team','Service Team'],['info','Service & EMI'],['scripts','Call Scripts'],['offer','Offer'],['log','Call Log']];
 $('#tabs').innerHTML = TABS.map(([k,l]) => `<button data-tab="${k}">${l}<span class="n" id="n-${k}" hidden></span></button>`).join('') + '<span class="credit">Created by Rabbi Hasan Mazumder</span>';
 
 function init(data) {
