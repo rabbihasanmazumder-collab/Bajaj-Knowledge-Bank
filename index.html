@@ -86,6 +86,7 @@ form input,form select,form textarea{width:100%;margin-top:3px;color:var(--ink)}
   <section id="t-scripts"><div id="chips" class="chips"></div><div id="o-scripts" class="grid"></div></section>
   <section id="t-stock"><div id="o-stock"></div></section>
   <section id="t-offer"><div id="o-offer"></div></section>
+  <section id="t-sop"><div id="o-sop"></div></section>
   <section id="t-log">
     <div class="card" style="max-width:760px">
       <h3>Log this call</h3><div class="mute" style="margin-bottom:10px">Copy note gives the standard call-note format (saving to the sheet is only available in the Apps Script version).</div>
@@ -130,7 +131,7 @@ const tels = a => (a || []).map(p => `<a href="tel:${esc(p)}">${esc(p)}</a>`).jo
 const copyBtn = txt => `<button data-copy="${esc(txt)}">Copy</button>`;
 const mapUrl = d => d.lat ? `https://www.google.com/maps?q=${d.lat},${d.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name + ' ' + d.address)}`;
 
-const TABS = [['dealers','Dealers'],['stock','Stock'],['contacts','Main showrooms & Contact'],['bikes','Bikes & Prices'],['oldDealers','Old Dealer'],['oldSales','Old Sales Point'],['team','Service Team'],['info','Service & EMI'],['scripts','Call Scripts'],['offer','Offer'],['log','Call Log']];
+const TABS = [['dealers','Dealers'],['stock','Stock'],['contacts','Main showrooms & Contact'],['bikes','Bikes & Prices'],['oldDealers','Old Dealer'],['oldSales','Old Sales Point'],['team','Service Team'],['info','Service & EMI'],['offer','Offer'],['scripts','Call Details Format'],['sop','SOP'],['log','Call Log']];
 $('#tabs').innerHTML = TABS.map(([k,l]) => `<button data-tab="${k}">${l}<span class="n" id="n-${k}" hidden></span></button>`).join('') + '<span class="credit">Created by Rabbi Hasan Mazumder</span>';
 
 function init(data) {
@@ -312,9 +313,29 @@ function renderOld(k, t) {
   $('#cnt_' + k).textContent = rows.length + ' of ' + D[k].length;
   return rows.length;
 }
+const SOP_DOCS = [
+  { title: 'SOP – Uttara Motors Ltd', file: 'docs/SOP_Uttara_Motors_Ltd.pdf', note: 'Standard Operating Procedure (21 pages)', kw: 'sop standard operating procedure uttara motors' },
+  { title: 'Bajaj Motorcycle Training Manual', file: 'docs/Bajaj_Motorcycle_Training_Manual.pdf', note: 'Introduction, location of bike parts, parts list, parts details (22 pages)', kw: 'bajaj motorcycle training manual parts' }
+];
+let sopSel = 0;
+function renderSop(t) {
+  const docs = SOP_DOCS.filter(d => hit({ _h: hay(d.title + ' ' + d.note + ' ' + d.kw) }, t));
+  if (!docs.length) { $('#o-sop').innerHTML = '<div class="empty">No matches.</div>'; return 0; }
+  if (sopSel >= docs.length) sopSel = 0;
+  const d = docs[sopSel];
+  $('#o-sop').innerHTML = `<div class="bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+      ${docs.map((x, i) => `<button class="${i === sopSel ? 'p' : ''}" data-sop="${i}">${esc(x.title)}</button>`).join('')}
+      <span class="mute">${esc(d.note)}</span>
+      <a class="btn" href="${esc(d.file)}" target="_blank" rel="noopener">Open in new tab</a>
+      <a class="btn" href="${esc(d.file)}" download>Download PDF</a></div>
+    <iframe src="${esc(d.file)}#view=FitH" title="${esc(d.title)}" style="width:100%;height:calc(100vh - 230px);min-height:480px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>
+    <div class="mute" style="margin-top:6px">If the PDF does not show on your phone, use “Open in new tab” or “Download PDF”.</div>`;
+  $('#o-sop').querySelectorAll('[data-sop]').forEach(b => b.onclick = () => { sopSel = +b.dataset.sop; renderSop(t); });
+  return docs.length;
+}
 function renderAll() {
   if (!D) return;
-  const t = terms(), R = { dealers: renderDealers, team: renderTeam, bikes: renderBikes, contacts: renderContacts, scripts: renderScripts, stock: renderStock, offer: renderOffer, oldDealers: t => renderOld('oldDealers', t), oldSales: t => renderOld('oldSales', t) };
+  const t = terms(), R = { dealers: renderDealers, team: renderTeam, bikes: renderBikes, contacts: renderContacts, scripts: renderScripts, stock: renderStock, offer: renderOffer, sop: renderSop, oldDealers: t => renderOld('oldDealers', t), oldSales: t => renderOld('oldSales', t) };
   const counts = {};
   Object.keys(R).forEach(k => counts[k] = R[k](t));
   renderInfo();
